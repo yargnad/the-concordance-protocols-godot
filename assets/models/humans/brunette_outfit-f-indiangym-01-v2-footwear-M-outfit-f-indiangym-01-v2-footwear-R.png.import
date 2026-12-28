@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b7tufg2eascon"
+path="res://.godot/imported/brunette_outfit-f-indiangym-01-v2-footwear-M-outfit-f-indiangym-01-v2-footwear-R.png-6b9b8cbc378cd12db7dd00c5276a1341.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "09fd42706144492d79c90dbc0c278aba"
+}
+
+[deps]
+
+source_file="res://assets/models/humans/brunette_outfit-f-indiangym-01-v2-footwear-M-outfit-f-indiangym-01-v2-footwear-R.png"
+dest_files=["res://.godot/imported/brunette_outfit-f-indiangym-01-v2-footwear-M-outfit-f-indiangym-01-v2-footwear-R.png-6b9b8cbc378cd12db7dd00c5276a1341.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

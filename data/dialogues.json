@@ -1,0 +1,234 @@
+{
+  "elena": {
+    "speaker": "ELENA V.",
+    "voice": "elena",
+    "meta": "SYNC 94.2% // PROJECTED SYNERGY: -9.3%",
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "text": "You're four minutes late, Jonas. And your Echo is flagging mild biometric flatness—did you drink apathic wine before coming out here?",
+        "choices": [
+          { "label": "\"Just one glass. Keeps the noise down.\"", "syncDelta": -0.4, "next": "honest" },
+          { "label": "\"My baseline is within civic tolerance, Elena. How was your week at Zephyr?\"", "syncDelta": 0.6, "next": "compliant" },
+          { "label": "\"Can we talk without reading each other's telemetry for five minutes?\"", "syncDelta": -1.2, "next": "direct" }
+        ]
+      },
+      "honest": {
+        "text": "That's exactly what the compatibility brief warned about. Jonas, I liked you when you still cared about the architecture. Now you just... coast at eighty-eight point nine like it's a protest.",
+        "choices": [
+          { "label": "\"Maybe I'm tired of performing for a number.\"", "syncDelta": -0.6, "next": "parting" },
+          { "label": "\"So the Orchestrator already decided for us.\"", "syncDelta": -0.2, "next": "parting" }
+        ]
+      },
+      "compliant": {
+        "text": "Don't recite tolerance bands at me—I can hear the irony in your voice. My Echo updated our forecast while I was waiting in the rain. Down nine-point-three percent since last month.",
+        "choices": [
+          { "label": "\"Nine-point-three. That's very precise.\"", "syncDelta": -0.3, "next": "parting" },
+          { "label": "\"If you want Ascendant clearance, I'm only going to drag your average down.\"", "syncDelta": 0.3, "next": "parting" }
+        ]
+      },
+      "direct": {
+        "text": "It's not just the telemetry, Jonas. Projected synergy dropped nine-point-three percent. I can't afford a stagnation drag before the Debutante review.",
+        "choices": [
+          { "label": "\"Good luck in the tower, Elena.\"", "syncDelta": 0.0, "next": "parting" }
+        ]
+      },
+      "parting": {
+        "text": "I'm sorry. Truly. Take care of yourself, Jonas—and do your civic micro-task before the Harmonizers flag you. Walk home.",
+        "setFlag": "met_elena",
+        "choices": [
+          { "label": "[Step back into the rain]", "syncDelta": 0.0, "next": null }
+        ]
+      }
+    }
+  },
+  "clara": {
+    "speaker": "CLARA",
+    "voice": "clara",
+    "meta": "BAINBRIDGE BOOKS — NIGHT CLERK // SYNC 86.1%",
+    "start": "night_check",
+    "nodes": {
+      "night_check": {
+        "conditionFlag": "is_night2_or_3",
+        "trueNode": "night2_intro",
+        "falseNode": "intro"
+      },
+      "intro": {
+        "text": "Oh—! I didn't hear the bell—welcome to Bainbridge Books. Can I help you find... anything standard?",
+        "choices": [
+          { "label": "\"Relax. I didn't see anything. Just getting out of the rain.\"", "syncDelta": -0.3, "next": "gentle" },
+          { "label": "\"That didn't look like standard civic poetry you just hid.\"", "syncDelta": -0.5, "next": "curious" },
+          { "label": "\"Just browsing. Nice quiet shop.\"", "syncDelta": 0.2, "next": "guarded" }
+        ]
+      },
+      "gentle": {
+        "text": "Thanks. Miles gets... particular about the back stacks. If you're looking for something that actually feels written by a human being, check the shelf right behind me—and the upper corner by the brass lamp.",
+        "setFlag": "clara_trust",
+        "choices": [
+          { "label": "\"I'll keep quiet about it. Thanks, Clara.\"", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "curious": {
+        "text": "I—it's just an old philosophy text! Please, don't mention it to Miles—or let your Echo log the title. Look, it's right there on the shelf if you want to see it, just... be careful, okay?",
+        "setFlag": "clara_trust",
+        "choices": [
+          { "label": "\"My Echo doesn't need to know everything. Take it easy.\"", "syncDelta": -0.2, "next": null }
+        ]
+      },
+      "guarded": {
+        "text": "Right. Of course. Feel free to look around—Miles is up at the front counter if you decide to pick anything up.",
+        "choices": [
+          { "label": "[Explore the stacks]", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "night2_intro": {
+        "text": "You came back. She lowers her voice, stepping closer between the tall oak shelves—jasmine and rain clinging to her sweater. \"I barely slept, Jonas. When I saw Miles scan that poetry anthology, I thought we were both finished. Did your Echo... say anything?\"",
+        "choices": [
+          { "label": "\"Not a word. That's what scares me. You shouldn't be mixed up in this, Clara—you've got a whole life ahead of you.\"", "syncDelta": -0.3, "next": "night2_distance" },
+          { "label": "\"I read half of it last night. It's not just banned—it explains why everyone out there feels half-asleep.\"", "syncDelta": -0.5, "next": "night2_closer" }
+        ]
+      },
+      "night2_distance": {
+        "text": "Her eyes flash—hurt, then stubborn. \"Don't treat me like a kid just because you built half this district before I was born, Jonas. I chose to open that back latch. And I'm glad it was you who walked in.\"",
+        "setFlag": "talked_clara_n2",
+        "choices": [
+          { "label": "\"...Just stay away from the front glass if the Harmonizers slow down.\"", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "night2_closer": {
+        "text": "A quiet breath escapes her—relief mixed with something warmer she doesn't quite hide. \"That line about the tunnel hiding its own walls... I couldn't stop thinking about it either. Talk to Miles. I think he's finally ready to stop pretending.\"",
+        "setFlag": "talked_clara_n2",
+        "choices": [
+          { "label": "\"I'll talk to him. Stay safe, Clara.\"", "syncDelta": 0.0, "next": null }
+        ]
+      }
+    }
+  },
+  "miles": {
+    "speaker": "MILES BAINBRIDGE",
+    "voice": "miles",
+    "meta": "PROPRIETOR // AGE OF CHAOS — UNINDEXED",
+    "start": "night3_check",
+    "nodes": {
+      "night3_check": {
+        "conditionFlag": "is_night3",
+        "trueNode": "night3_audit",
+        "falseNode": "night2_check"
+      },
+      "night2_check": {
+        "conditionFlag": "is_night2_or_3",
+        "trueNode": "night2_talk",
+        "falseNode": "check"
+      },
+      "check": {
+        "conditionFlag": "has_ego_tunnel",
+        "trueNode": "checkout",
+        "falseNode": "browse"
+      },
+      "browse": {
+        "text": "You read the chalkboard, didn't you? Most high-sync folks walk straight past it—their Echoes filter out chalk as visual clutter. Look around in the back stacks. Sometimes a book finds you before you know you're looking for it.",
+        "choices": [
+          { "label": "\"'The Cage has the answers. The Key has the questions.' Whose line is that?\"", "syncDelta": -0.2, "next": "chalkboard" },
+          { "label": "\"I'll take a look in the back.\"", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "chalkboard": {
+        "text": "An old humanities professor who refused to retire into polite silence. Go on—take your time. Clara won't bite, even if she looks like you just caught her robbing a bank.",
+        "choices": [
+          { "label": "[Head into the stacks]", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "checkout": {
+        "text": "Hmm. Look at that—old register keeps misreading cloth bindings in this rain. Looks like it rang you up for a standard Civic Poetry Anthology instead. Zero credits owed.",
+        "choices": [
+          { "label": "\"Wait—you scanned the wrong book.\"", "syncDelta": -0.2, "next": "morpheus" },
+          { "label": "[Say nothing. Slide the book into your coat and nod.]", "syncDelta": 0.0, "next": "morpheus" }
+        ]
+      },
+      "morpheus": {
+        "text": "Old scanner gets confused by rain. Read it slowly, Jonas. Somewhere quiet. And don't drink that wine while you do.",
+        "setFlag": "book_bought",
+        "choices": [
+          { "label": "[Take the wrapped book and head back to your apartment]", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "night2_talk": {
+        "text": "Miles sets down his brass spectacles and studies your face. \"You figured out why I didn't charge you. Good. Your Echo didn't report you either, which means something inside your hardware is smarter than the clerks at Zephyr. Finish the book tonight, Jonas. Then come back when it talks to you.\"",
+        "setFlag": "talked_miles_n2",
+        "choices": [
+          { "label": "\"When my Echo talks to me? You're serious.\"", "syncDelta": -0.3, "next": "night2_end" },
+          { "label": "\"I don't want to bring the Harmonizers down on you and Clara.\"", "syncDelta": 0.0, "next": "night2_end" }
+        ]
+      },
+      "night2_end": {
+        "text": "\"The Harmonizers are already sniffing 4th Street. Go home, finish Metzinger, and stop pretending you're still asleep at eighty-eight point nine.\"",
+        "choices": [
+          { "label": "[Leave the counter]", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "night3_audit": {
+        "text": "Miles's face goes pale as two Harmonizer visors stop outside the rain-streaked glass. \"They're coming in for an audit, Jonas! Get into the stacks—don't let their scanners tag you near the archive!\"",
+        "choices": [
+          { "label": "[Duck into the bookshelves as the front door bursts open]", "syncDelta": 0.0, "action": "start_puppet_feed", "next": null },
+          { "label": "\"Wait—give me a second.\"", "syncDelta": 0.0, "next": null }
+        ]
+      }
+    }
+  },
+  "neighbor_3a": {
+    "speaker": "UNIT 3A OCCUPANT (BEHIND DOOR)",
+    "voice": "neighbor",
+    "meta": "CITIZEN // SYNC 89.4%",
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "text": "Jonas? What are you doing testing my handle at this hour? If my Echo logs an unscheduled intrusion, a Harmonizer will be up these stairs in ninety seconds!",
+        "choices": [
+          { "label": "\"Sorry—wrong door. Long night.\"", "syncDelta": 0.2, "next": "apology" },
+          { "label": "\"Hey—do you remember anything about Vance down in Unit 2B?\"", "syncDelta": -0.5, "next": "vance" }
+        ]
+      },
+      "apology": {
+        "text": "Keep your head down, Jonas. The Harmonizers have been sweeping 4th Street twice an hour since the brownouts started.",
+        "choices": [
+          { "label": "[Step away from the door]", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "vance": {
+        "text": "Keep your voice down! Directorate sealed 2B three years ago—left a maintenance slip down on the 2nd-floor board with the override suffix, too lazy to even take it down. Don't drag me into whatever you're poking at.",
+        "setFlag": "heard_2b_hint",
+        "choices": [
+          { "label": "\"Got it. Forget I knocked.\"", "syncDelta": 0.0, "next": null }
+        ]
+      }
+    }
+  },
+  "intercom_panel": {
+    "speaker": "BUILDING 04 INTERCOM",
+    "voice": "neighbor",
+    "meta": "ANALOG VESTIBULE CALLBOX // 6 UNITS",
+    "start": "menu",
+    "nodes": {
+      "menu": {
+        "text": "Six tarnished brass call buttons hum softly behind scratched plexiglass. Static crackles through the speaker grille.",
+        "choices": [
+          { "label": "[Buzz Unit 1B — D. Mercer (Sync 91.8%)]", "syncDelta": 0.0, "next": "unit_1b" },
+          { "label": "[Buzz Unit 2A — R. Sato (Sync 84.6%)]", "syncDelta": 0.0, "next": "unit_2a" },
+          { "label": "[Step away from the callbox]", "syncDelta": 0.0, "next": null }
+        ]
+      },
+      "unit_1b": {
+        "text": "A crisp, breathless voice snaps through the static: \"Who is this? I'm rehearsing my Digital Debutante wellness affirmation! If you're from Legacy Tier C, don't drag my household average down—my Zephyr transfer clears next month!\"",
+        "choices": [
+          { "label": "\"Sorry to interrupt your performance, Mercer.\"", "syncDelta": -0.2, "next": "menu" }
+        ]
+      },
+      "unit_2a": {
+        "text": "A low, tired chuckle crackles over a faint analog synthesizer drone in the background: \"Jonas? Still awake? Hey—if you walk past the old noodle stall on 4th Street, a couple of Zephyr grid techs left a busted slate on the counter an hour ago. Keep your Echo quiet if you go looking.\"",
+        "choices": [
+          { "label": "\"Appreciate the heads-up, Sato. Keep making noise.\"", "syncDelta": -0.1, "next": "menu" }
+        ]
+      }
+    }
+  }
+}

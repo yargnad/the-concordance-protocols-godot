@@ -1,0 +1,26 @@
+[gd_scene load_steps=7 format=3 uid="uid://concordance_main_scene"]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/WorldBuilder.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="3_player"]
+[ext_resource type="Script" path="res://scripts/HUDController.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/TriptychCompositor.gd" id="5_triptych"]
+[ext_resource type="Script" path="res://scripts/ProceduralAudio.gd" id="6_audio"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("3_player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="TriptychCompositor" type="CanvasLayer" parent="."]
+script = ExtResource("5_triptych")
+
+[node name="ProceduralAudio" type="Node" parent="."]
+script = ExtResource("6_audio")

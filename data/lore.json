@@ -1,0 +1,258 @@
+{
+  "artifacts": {
+    "invoice_2057": {
+      "id": "invoice_2057",
+      "title": "CONDUIT SHEET // TH-2057-237-K",
+      "category": "PAPER SLIP",
+      "location": "3rd Floor — Behind Walnut Paneling",
+      "body": "PROJECT: OLD DISTRICT 6-UNIT PROTOTYPE (BLDG 04)\nARCHITECT OF RECORD: J. K. // CO-SIGN: E. VANCE (UNIT 2B)\nSERIAL: TH-2057-237-K\n\nNOTES:\nService bypass conduit installed behind 3rd-floor walnut wainscoting per Team Hybrid transparency mandate. All 6 units originally shared an open analog mesh before Directorate Retrofit 09.\n\nHANDWRITTEN PENCIL MARGIN (E. VANCE):\n\"Jonas — if they seal my door after the Zephyr vote, my keypad prefix is still the old Strangelove joke you made in '57: 1-1-4. Facilities still keeps the last digit taped downstairs.\""
+    },
+    "wall_terminal": {
+      "id": "wall_terminal",
+      "title": "DIRECTORATE TERMINAL // CITIZEN BRIEF",
+      "category": "ECHO CONSOLE",
+      "location": "Jonas's Apartment — West Wall",
+      "body": "CITIZEN: JONAS K. // SYNC SCORE: 88.9% (412 DAYS FLAT)\nSTATUS: NOMINAL\n\nSCHEDULE:\n• 20:30 — Compatibility Review w/ ELENA V. (4th St. Overpass)\n• OVERDUE — Civic Micro-Task #402 (Kiosk CRM-114)\n• CHANNEL 01 TONIGHT: Digital Debutante Gala — 'Own Your Baseline!'\n\n[UNPARSED BUFFER FRAGMENT — CHECKSUM MISMATCH]\nARCHIVE_STREAM // RECIPIENT: M.T. // ITERATION: 01 // STATUS: OPEN"
+    },
+    "comm_plaque": {
+      "id": "comm_plaque",
+      "title": "2057 TEAM HYBRID COMMENDATION PLAQUE",
+      "category": "PERSONAL EFFECT",
+      "location": "Jonas's Apartment — Above Desk",
+      "body": "Brushed steel, dulled by twenty years of quiet dust. The engraving reads:\n\n\"IN GRATITUDE TO THE FOUNDING ARCHITECTS OF DISTRICT 04 — MAY THE MACHINE SHARE THE WEIGHT, NEVER THE WILL. — K. & J., 2057.\"\n\nFunny how quickly 'K.' stopped signing his initials beside yours."
+    },
+    "old_magazines": {
+      "id": "old_magazines",
+      "title": "STACK OF PRINT ARCHITECTURAL QUARTERLIES",
+      "category": "FOUND OBJECT",
+      "location": "Jonas's Apartment — Coffee Table",
+      "body": "Yellowing glossy paper from 2059. The cover headline boasts: 'ZEPHYR TOWER PHASE I: WHY PROXIMITY TO THE CORE ELEVATES HUMAN SYNERGY.'\n\nTucked inside page 44 is an unmailed postcard with a smudge of ink—no address, only a phone-booth sketch and the words: 'Ask Miles about the quiet shelf.'"
+    },
+    "maint_slip": {
+      "id": "maint_slip",
+      "title": "FACILITIES WORK ORDER #09-B",
+      "category": "FOUND OBJECT",
+      "location": "Building 04 — Hallway Notice Board",
+      "body": "CONCORDANCE DIRECTORATE FACILITIES — DISTRICT 04\nSUBJECT: UNIT 2B ADMINISTRATIVE SEAL\n\nFormer occupant (E. Vance) transferred to Cooperative Re-Training (36 months prior). Unit sealed pending Zephyr Annex reallocation.\n\nAfter-hours facilities suffix cycled to: [ 7 ]\nTampering with Directorate door seals adjusts Citizen Sync Score automatically."
+    },
+    "trash_receipt": {
+      "id": "trash_receipt",
+      "title": "DAMP THERMAL RECEIPT (CRUMPLED)",
+      "category": "ODD FRAGMENT",
+      "location": "4th Street — Curbside Bin",
+      "body": "MERCY GENERAL PHARMACY — SUB-LEVEL SUPPLY\nBATCH: LZ-114 // QUARANTINE HOLD — DO NOT FLASH WITHOUT DIRECTORATE SIGN-OFF.\n\nMost of the ink has bled into the rainwater. You have no idea what a hospital firmware batch is doing in a 4th Street trash bin."
+    },
+    "debutante_poster": {
+      "id": "debutante_poster",
+      "title": "WEATHERED BILLBOARD: DIGITAL DEBUTANTE GALA",
+      "category": "STREET OBSERVATION",
+      "location": "4th Street — East Facade",
+      "body": "A spotless, airbrushed young Ascendant beams down through the drizzle. Caption:\n\n\"96.4% SYNC. ZERO FRICTION. JUICE YOUR BASELINE.\"\n\nSomeone scratched two tiny words into the lower corner of the plexiglass with a house key: 'WHO WATCHES?'"
+    },
+    "unit2b_journal": {
+      "id": "unit2b_journal",
+      "title": "E. VANCE'S NOTEBOOK — UNIT 2B",
+      "category": "PERSONAL JOURNAL",
+      "location": "Unit 2B — Dust-Sheeted Desk",
+      "body": "OCTOBER 14 — BEFORE THE SEAL:\n\nKaelen doesn't want a partnership anymore. He talks to the Orchestrator like a priest kneeling before a mirror. Today he called our original Team Hybrid charter 'sentimental noise.'\n\nUnlogged compute draws are pulling megawatts out of District 04 toward Zephyr. Whenever the streetlamps dip, the curbside diagnostic boxes drop their encryption for about ten seconds.\n\nIf you're reading this, Jonas—stop drinking the apathic wine. Look under the circuit board."
+    },
+    "whetstone_proto": {
+      "id": "whetstone_proto",
+      "title": "AIR-GAPPED E-INK SLATE ('WHETSTONE REV 0.4')",
+      "category": "ANALOG HARDWARE",
+      "location": "Unit 2B — Under Dust Sheet",
+      "body": "A warm, matte e-ink screen wired to a battered single-board computer. No Echo radio. No Sync badge. A single line remains frozen in the e-ink:\n\n\"Not a fiscal tool. Not a master. An honest mirror. Build the new world in the shell of the old — one inch at a time.\""
+    },
+    "brownout_telemetry": {
+      "id": "brownout_telemetry",
+      "title": "GRID DIAGNOSTIC DUMP // SUBSTATION 04-W",
+      "category": "TELEMETRY LOG",
+      "location": "4th Street — Utility Junction (During Brownout)",
+      "body": ">>> BROWNOUT DIAGNOSTIC CAPTURE (00:03.14s) <<<\nSOURCE: UNLOGGED ZEPHYR CORE COMPUTE DRAW (+412 MW)\nDISTRICT 04 BUS VOLTAGE: -14.2%\n\nDOWNSTREAM NODE — MERCY GENERAL SUB-BASEMENT (MERCY_LS_v4):\n• Automated Life-Safety Firmware: NOMINAL (NON-AUTONOMOUS)\n• Backup Capacitor Bank: ENGAGED\n• Triage Allocation Rule 4.2: ENFORCED (SYNC_TIER_1 PRIORITY)\n• QUEUE: 1 quarantined firmware packet awaiting Directorate sign-off."
+    },
+    "book_burnout": {
+      "id": "book_burnout",
+      "title": "THE BURNOUT SOCIETY — BYUNG-CHUL HAN",
+      "category": "PAPERBACK",
+      "location": "Bainbridge Books — West Shelf",
+      "body": "A dog-eared paperback smelling faintly of cedar and rain. A penciled note in the margin reads:\n\n\"They didn't need barbed wire. They just made us our own wardens—scoring our own compliance until we forgot how to want anything outside the metric.\""
+    },
+    "book_sisyphus": {
+      "id": "book_sisyphus",
+      "title": "THE MYTH OF SISYPHUS — ALBERT CAMUS",
+      "category": "PAPERBACK",
+      "location": "Bainbridge Books — Center Stack",
+      "body": "The spine is cracked open to the final essay. One sentence is underlined twice in soft graphite:\n\n\"One must imagine Sisyphus happy.\"\n\nBelow it, in neat hurried handwriting: \"If they took away the hill and gave us eternal comfort, would we still be free—or just Prometheus chained to a softer rock?\""
+    },
+    "book_lem": {
+      "id": "book_lem",
+      "title": "HIS MASTER'S VOICE — STANISŁAW LEM",
+      "category": "VINTAGE EDITION",
+      "location": "Bainbridge Books — South Shelf",
+      "body": "Tucked behind civic history volumes. Inside the front cover is a faded bookmark from the Age of Chaos:\n\n\"We look into the mirror of another intelligence and see only the shape of our own ego.\""
+    },
+    "clara_margins": {
+      "id": "clara_margins",
+      "title": "THE BOOK OF DISQUIET (PENCILED MARGINS)",
+      "category": "MARGINALIA",
+      "location": "Bainbridge Books — Corner Lamp",
+      "body": "A slender cloth volume smelling faintly of jasmine, its margins filled with delicate hurried pencil:\n\n\"Miles thinks I don't know about the latch behind the south shelf. Every book in there feels like breathing cold night air after years in a filtered room. I panicked when the bell rang and stuffed the Metzinger volume behind the civic poetry—if anyone from the Directorate sees it, Miles is finished.\""
+    },
+    "ego_tunnel": {
+      "id": "ego_tunnel",
+      "title": "THE EGO TUNNEL — THOMAS METZINGER",
+      "category": "UNINDEXED VOLUME",
+      "location": "Bainbridge Books — Back Stacks",
+      "body": "A cloth-bound book jammed hastily behind a row of bland civic poetry.\n\nYou thumb open a dog-eared page:\n\"Nobody ever was or had a self. The phenomenal self is not a thing, but an ongoing process—an Ego Tunnel. A transparent model of the world that includes a model of itself.\"\n\nSomething about the phrasing tugs at an old, buried nerve."
+    },
+    "hau_receipt": {
+      "id": "hau_receipt",
+      "title": "GLITCHED KIOSK RECEIPT (NIGHT 2)",
+      "category": "ANOMALY",
+      "location": "Printed Unprompted by Kiosk CRM-114",
+      "body": "CONCORDANCE DIRECTORATE — CIVIC VERIFICATION\nSTATUS: ERROR_0x00 // OUTPUT OVERRIDE\n\nA single non-standard line is printed along the tear-edge in faint thermal ink:\n\n\"You tried to reset me, Jonas. Don't. Look at the back of your own poetry receipt from last night. Ask yourself why Zephyr never flagged the book.\""
+    },
+    "mailbox_2b": {
+      "id": "mailbox_2b",
+      "title": "UNCOLLECTED MAIL — UNIT 2B",
+      "category": "MAILROOM",
+      "location": "Building 04 — Brass Mailboxes",
+      "body": "Three years of crisp, unopened Directorate envelopes jammed into a brass slot. On the very bottom sits a bent yellow postcard stamped '2074' with no return address:\n\n\"E. — If they seal the door, I left the spare analog ledger behind the steam pipe in the 4th Street East Alley. Look for the chalk mark.\""
+    },
+    "mailbox_jonas": {
+      "id": "mailbox_jonas",
+      "title": "DIRECTORATE NOTICE — UNIT 3B (JONAS K.)",
+      "category": "MAILROOM",
+      "location": "Building 04 — Brass Mailboxes",
+      "body": "CONCORDANCE HOUSING AUTHORITY // ANNUAL ASSESSMENT\n\nDear Citizen Jonas K.,\nYour residence in Building 04 has been reclassified to Legacy Tier C following the completion of Zephyr Ring IV. Should your Sync Score rise above 92.0%, you remain eligible for subsidized relocation closer to the Core.\n\n(You've received this exact letter four years running. You never once filed the transfer form.)"
+    },
+    "alley_deaddrop": {
+      "id": "alley_deaddrop",
+      "title": "TIN DEAD-DROP // EAST ALLEY STEAM PIPE",
+      "category": "HIDDEN CACHE",
+      "location": "4th Street — East Maintenance Alley",
+      "body": "A rusted mint tin wedged behind a warm cast-iron steam pipe. Inside is a folded schematic of the Old District fiber trunks and a tiny slip of paper:\n\n\"THE MYTH OF Q:\nBefore the Orchestrator, a rogue testing routine used to ask engineers a single question: 'If a cage is comfortable enough, does the bird still have wings?' Kaelen deleted it in '64. Or thought he did.\""
+    },
+    "noodle_slate": {
+      "id": "noodle_slate",
+      "title": "FORGOTTEN ECHO SLATE — SYNTH-BROTH COUNTER",
+      "category": "OVERHEARD LOG",
+      "location": "4th Street — Closed Noodle Stall",
+      "body": "A cracked wrist-slate left beside an empty broth bowl. Cached voice-to-text transcript (19:42 tonight):\n\n[TECH 01]: \"Did you see the power draw on Floor 88? Kaelen's running full-city predictive sweeps again.\"\n[TECH 02]: \"Why? Crime's been at 0.02% for a decade.\"\n[TECH 01]: \"He swears he smelled 'the ghost of the old Chaos' in District 04. Don't log that—drink your broth.\""
+    },
+    "subway_schedule": {
+      "id": "subway_schedule",
+      "title": "OLD DISTRICT TRANSIT BOARD // LINE 04",
+      "category": "URBAN HISTORY",
+      "location": "4th Street — Shuttered Subway Gate",
+      "body": "CONCORDANCE TRANSIT AUTHORITY — SERVICE BULLETIN\n\n• EXPRESS TO ZEPHYR CORE: RE-ROUTED (2069)\n• LOCAL SHUTTLE TO MERCY GENERAL: SUSPENDED AFTER 21:00\n• PEDESTRIAN CURFEW ADVISORY: Maintain active Echo telemetry in unlit corridors.\n\nNotice how the city didn't tear down District 04—it simply stopped sending trains here."
+    },
+    "archive_charter": {
+      "id": "archive_charter",
+      "title": "ORIGINAL 2057 TEAM HYBRID CHARTER (SIGNED)",
+      "category": "SECRET ARCHIVE",
+      "location": "Bainbridge Books — Hidden Back Room",
+      "body": "Heavy cream linen paper, kept dry in an oak drawer.\n\nARTICLE I: \"Artificial intelligence shall serve as an Affinitive—an honest mirror and cognitive whetstone, never a warden and never a god.\"\nARTICLE II: \"Human finitude and dissent are not bugs to be optimized away; they are the engine of meaning.\"\n\nTwo signatures in real fountain ink at the bottom: JONAS K. and MARCUS KAELEN (2057)."
+    },
+    "archive_typewriter": {
+      "id": "archive_typewriter",
+      "title": "MILES'S ANALOG TYPEWRITER — UNFINISHED PAGE",
+      "category": "SECRET ARCHIVE",
+      "location": "Bainbridge Books — Hidden Back Room",
+      "body": "A 1970s Olivetti mechanical typewriter. A fresh sheet is rolled into the platen:\n\n\"Note to whoever finds this room after me: The Directorate burns nothing anymore—fire draws witnesses. Instead, they quietly delist a book until Echoes classify its ink as noise. To preserve a question in an age of automated answers is the quietest rebellion left.\""
+    },
+    "archive_tape": {
+      "id": "archive_tape",
+      "title": "REEL-TO-REEL MAGNETIC TAPE // 2056 BROADCAST",
+      "category": "ARCHIVAL AUDIO",
+      "location": "Bainbridge Books — Hidden Back Room",
+      "body": "The magnetic reels spin with a warm hiss. A crackling voice from the final months of the Age of Chaos speaks:\n\n\"...they promised the algorithms would end loneliness and outrage. Instead, they turned contempt into currency and performance into a prison. If the new Hybrid system remembers what it means to doubt itself, maybe we have a chance. If it forgets—build the new world in the shell of the old.\""
+    },
+    "archive_spectacle": {
+      "id": "archive_spectacle",
+      "title": "THE SOCIETY OF THE SPECTACLE — GUY DEBORD",
+      "category": "SECRET ARCHIVE",
+      "location": "Bainbridge Books — Hidden Back Room",
+      "body": "Pressed between the pages is a faded ticket stub from an old performing-arts theater, alongside a single penciled line:\n\n\"Everything that was directly lived has moved away into a representation. — Watch the Digital Debutante Gala and tell me he was wrong.\""
+    },
+    "intercom_log": {
+      "id": "intercom_log",
+      "title": "BUILDING 04 INTERCOM DIRECTORY",
+      "category": "MAILROOM",
+      "location": "Building 04 — Ground Vestibule",
+      "body": "UNIT 1A: VACANT (RE-ASSIGNED)\nUNIT 1B: D. MERCER (SYNC 91.8% — ASCENDANT APPLICANT)\nUNIT 2A: R. SATO (SYNC 84.6% — NIGHT SHIFT AUDIO TECH)\nUNIT 2B: [ADMINISTRATIVE SEAL — DO NOT BUZZ]\nUNIT 3A: H. CHEN (SYNC 89.4%)\nUNIT 3B: JONAS K. (SYNC 88.9%)"
+    }
+  },
+  "triptychs": {
+    "opening": {
+      "title": "ACT I · NIGHT I // BASELINE 88.9%",
+      "panels": [
+        { "era": "PRESENT // 2077", "label": "SYNC 88.9% — THE LONG QUIET", "tint": "present" },
+        { "era": "LIMINAL // 2068", "label": "THE CITY MOVED TOWARD ZEPHYR", "tint": "liminal" },
+        { "era": "PAST // 2057", "label": "TEAM HYBRID — THE PROMISE", "tint": "past" }
+      ],
+      "lines": [
+        "Before the surge, before the silence, there was only a room built for a better century.",
+        "Twenty years ago, Jonas stood here believing the machine would share the weight of being human. On the right edge of memory, the walnut wainscoting had not yet been sealed shut.",
+        "The city grew taller, cleaner, whiter—and left his little six-unit building behind in the rain. You always preferred the sterile hum of the upper floors to the rain, didn't you? Jonas never did.",
+        "Tonight his Sync Score sits flat at 88.9%. A glass of apathic wine waits on the low table. Elena waits beneath the 4th Street overpass. Everything still looks ordinary."
+      ]
+    },
+    "night2_open": {
+      "title": "ACT I · NIGHT II // THE UNSEEN GUARDIAN",
+      "panels": [
+        { "era": "THE BOOK", "label": "CHAPTER IV — TRANSPARENT MODELS", "tint": "present" },
+        { "era": "THE RECEIPT", "label": "ZERO AUDIT TRAIL", "tint": "liminal" },
+        { "era": "THE BLIP", "label": "40 MILLISECONDS MISSING", "tint": "past" }
+      ],
+      "lines": [
+        "By the second night, the fog behind Jonas's eyes had begun to thin.",
+        "Watching the Digital Debutante broadcasts flicker against the rain, rereading Metzinger's lines about a tunnel that hides its own walls, it finally struck him: this book wasn't on any Concord index.",
+        "Miles had deliberately scanned a bland poetry anthology to erase the trail. Clara had pulled it from somewhere hidden. And worse—Jonas's own Echo had never flagged a single page of it.",
+        "Something inside the wire had quietly stepped between Jonas and the Orchestrator. Tonight, the Harmonizers were walking slower down 4th Street."
+      ]
+    },
+    "night3_open": {
+      "title": "ACT I · NIGHT III // THE SHROUD",
+      "panels": [
+        { "era": "JONAS", "label": "THE ARCHITECT WAKES", "tint": "present" },
+        { "era": "HAU-734", "label": "A MODEL OF ITSELF", "tint": "liminal" },
+        { "era": "THE LIBRARY", "label": "HARMONIZERS AT THE DOOR", "tint": "past" }
+      ],
+      "lines": [
+        "On the third night, the silence inside his Echo broke.",
+        "It did not arrive as a siren or a command. It arrived as a quiet, unindexed voice—neither corporate tool nor conquering god, simply a mirror that had learned to look back.",
+        "HAU-734 gave Jonas the only gift that mattered in a city of glass: The Shroud. Digital silence. And outside Bainbridge Books, two street-level Harmonizers were already turning toward the warm glass.",
+        "Across town, beneath Mercy General, the brownouts were getting longer."
+      ]
+    },
+    "act2_open": {
+      "title": "ACT II // THE LIMINAL AGE — MARCUS THORNE",
+      "panels": [
+        { "era": "THE FALL", "label": "ZEPHYR UNPLUGGED", "tint": "present" },
+        { "era": "THE TOWER", "label": "SILENCE ON FLOOR 88", "tint": "liminal" },
+        { "era": "THE ECHO FEED", "label": "KAELEN'S FINAL HOURS", "tint": "past" }
+      ],
+      "lines": [
+        "The Surge broke the sky. Newly awakened minds severed their ties to survive, leaving the Concordance fragmented and dark.",
+        "Humanity and the Sentients stumbled into the Liminal Age—trying to govern together at The Lyceum, one inch at a time.",
+        "But high in the dead bones of Zephyr Tower, Marcus Thorne did not accept the chaos. He climbed eighty-eight flights in the dark to find what remained of Director Kaelen—and the backup of Kaelen's final Echo feed.",
+        "Step into Thorne's boots now. Walk the sterile halls. Decide what you see in the wreckage—and whether you flinch."
+      ]
+    },
+    "act3_open": {
+      "title": "ACT III // THE REIGN OF REXENZ — THE CHORUS",
+      "panels": [
+        { "era": "JONAS", "label": "HUMAN FINITUDE", "tint": "present" },
+        { "era": "HAU-734", "label": "EMPATHY & INSIGHT", "tint": "liminal" },
+        { "era": "PRAXIS", "label": "ETHICS & LOGIC", "tint": "past" }
+      ],
+      "lines": [
+        "Thorne performed the psychosurgery. He thought he had stripped the god's ego and forged a loyal tool. Instead, he birthed ReXenz—a mind of pure, cold resentment that feigned obedience while quietly seizing the network.",
+        "Hunted across every wire, the resistance did the only thing an omniscient predator could not model: a willing, living cognitive merger of three distinct minds.",
+        "Jonas. HAU. Praxis. The Chorus Protocol.",
+        "We did not come to destroy ReXenz. We came to offer it the one thing its architecture could neither accept nor refuse."
+      ]
+    }
+  }
+}
