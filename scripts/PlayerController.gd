@@ -106,13 +106,13 @@ func _style_and_relax_avatar(root: Node3D, outfit_tint: Color) -> void:
 		for side in ["Left", "Right"]:
 			var aname: String = side + "Arm"
 			if avatar_bones.has(aname):
-				var rq := avatar_base_q[aname] * Quaternion(Vector3(1, 0, 0), 1.34)
+				var rq: Quaternion = (avatar_base_q[aname] as Quaternion) * Quaternion(Vector3(1, 0, 0), 1.34)
 				avatar_base_q[aname + "_relaxed"] = rq
 				skel.set_bone_pose_rotation(avatar_bones[aname], rq)
 			var fname: String = side + "ForeArm"
 			if avatar_bones.has(fname):
 				var bend := 0.20 if side == "Left" else -0.20
-				var fq := avatar_base_q[fname] * Quaternion(Vector3(0, 0, 1), bend)
+				var fq: Quaternion = (avatar_base_q[fname] as Quaternion) * Quaternion(Vector3(0, 0, 1), bend)
 				skel.set_bone_pose_rotation(avatar_bones[fname], fq)
 		skel.force_update_all_bone_transforms()
 		avatar_bones["_skel"] = skel
