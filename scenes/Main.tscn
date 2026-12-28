@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://concordance_main_scene"]
+[gd_scene load_steps=8 format=3 uid="uid://concordance_main_scene"]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/WorldBuilder.gd" id="2_world"]
@@ -6,6 +6,10 @@
 [ext_resource type="Script" path="res://scripts/HUDController.gd" id="4_hud"]
 [ext_resource type="Script" path="res://scripts/TriptychCompositor.gd" id="5_triptych"]
 [ext_resource type="Script" path="res://scripts/ProceduralAudio.gd" id="6_audio"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.36
+height = 1.78
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -15,6 +19,10 @@ script = ExtResource("2_world")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 script = ExtResource("3_player")
+
+[node name="PlayerCollider" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("CapsuleShape3D_player")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("4_hud")

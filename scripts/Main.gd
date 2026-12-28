@@ -13,12 +13,12 @@ func _ready() -> void:
 	hud.keypad_unlocked.connect(_on_unit2b_unlocked)
 	GameState.triptych_requested.connect(_on_triptych_requested)
 
-	# Launch Opening Ang Lee Hulk Live 3-Panel Triptych Cutscene!
-	call_deferred("_play_opening_triptych")
+	# Render the live 3D apartment first, then freeze & slice into the Opening Ang Lee Hulk 3-Panel Triptych!
+	print("[Concordance] Main ready — District 04 live!")
+	get_tree().create_timer(0.75).timeout.connect(_play_opening_triptych)
 
 func _play_opening_triptych() -> void:
-	audio.play_triptych_slash()
-	triptych.play_triptych(
+	GameState.request_triptych(
 		"opening",
 		Vector3(0.4, 1.5, -2.0),
 		"NIGHT I — THE UNSEEN GUARDIAN",

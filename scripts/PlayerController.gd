@@ -26,13 +26,14 @@ func _ready() -> void:
 	collision_mask = 3 # Collides with World (1) AND Dynamic NPCs/Harmonizer (2)!
 	position = Vector3(0.4, 0.05, 1.8)
 
-	var col := CollisionShape3D.new()
-	var cap := CapsuleShape3D.new()
-	cap.radius = 0.36
-	cap.height = 1.72
-	col.shape = cap
-	col.position = Vector3(0, 0.88, 0)
-	add_child(col)
+	if not has_node("PlayerCollider"):
+		var col := CollisionShape3D.new()
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.36
+		cap.height = 1.72
+		col.shape = cap
+		col.position = Vector3(0, 0.88, 0)
+		add_child(col)
 
 	head_pivot = Node3D.new()
 	head_pivot.position = Vector3(0, 1.62, 0)

@@ -7,6 +7,9 @@ signal settings_changed()
 signal callout_requested(eyebrow: String, title: String, body: String, accent: Color)
 signal triptych_requested(triptych_id: String, focus_target: Vector3, title: String, subtitle: String, narration: String)
 
+func request_triptych(triptych_id: String, focus_target: Vector3, title: String, subtitle: String, narration: String) -> void:
+	triptych_requested.emit(triptych_id, focus_target, title, subtitle, narration)
+
 var sync_score: float = 88.9
 var current_zone: String = "apartment"
 var current_zone_label: String = "JONAS'S APARTMENT · 3F"

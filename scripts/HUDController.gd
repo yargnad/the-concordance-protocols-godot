@@ -73,14 +73,15 @@ func _make_panel_style(bg := Color(0.05, 0.07, 0.095, 0.92), border := Color(0.9
 
 func _build_post_overlay() -> void:
 	post_rect = ColorRect.new()
-	post_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	post_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	post_rect.visible = false
 	var sh := load("res://shaders/post_shroud.gdshader")
 	if sh:
 		var sm := ShaderMaterial.new()
 		sm.shader = sh
 		post_rect.material = sm
 	add_child(post_rect)
+	post_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _build_hud_bars() -> void:
 	# Top-left Zone & Hardware Perf Telemetry
@@ -107,22 +108,22 @@ func _build_hud_bars() -> void:
 	tl.add_child(p_box)
 
 	# Top-right Echo Sync Score
-	var tr := PanelContainer.new()
-	tr.anchor_left = 1.0
-	tr.anchor_right = 1.0
-	tr.offset_left = -280
-	tr.offset_right = -20
-	tr.offset_top = 18
-	tr.offset_bottom = 86
-	tr.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.08, 0.86), Color(0.55, 0.72, 0.84, 0.45)))
-	add_child(tr)
+	var sync_box := PanelContainer.new()
+	sync_box.anchor_left = 1.0
+	sync_box.anchor_right = 1.0
+	sync_box.offset_left = -280
+	sync_box.offset_right = -20
+	sync_box.offset_top = 18
+	sync_box.offset_bottom = 86
+	sync_box.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.08, 0.86), Color(0.55, 0.72, 0.84, 0.45)))
+	add_child(sync_box)
 
-	var tr_v := VBoxContainer.new()
-	tr.add_child(tr_v)
+	var sync_vbox := VBoxContainer.new()
+	sync_box.add_child(sync_vbox)
 	lbl_sync = Label.new()
 	lbl_sync.text = "ECHO // SYNC SCORE   88.9%"
 	lbl_sync.add_theme_font_size_override("font_size", 13)
-	tr_v.add_child(lbl_sync)
+	sync_vbox.add_child(lbl_sync)
 
 	sync_bar = ProgressBar.new()
 	sync_bar.min_value = 70.0
@@ -130,7 +131,7 @@ func _build_hud_bars() -> void:
 	sync_bar.value = 88.9
 	sync_bar.show_percentage = false
 	sync_bar.custom_minimum_size = Vector2(220, 8)
-	tr_v.add_child(sync_bar)
+	sync_vbox.add_child(sync_bar)
 
 	# Center Reticle + Interact Prompt
 	reticle = ColorRect.new()
@@ -612,8 +613,10 @@ func _process(delta: float) -> void:
 		if _callout_timer <= 0.0:
 			callout_panel.visible = false
 
-	# Drive Roger Deakins post-processing overlay uniforms
-	if post_rect.material is ShaderMaterial:
+	# Drive Roger Deakins post-processing overlay uniforms (only visible when Shroud/Brownout active)
+	var show_fx := GameState.shroud_active or (GameState.brownout_active and GameState.current_zone == "street")
+	post_rect.visible = show_fx
+	if show_fx and post_rect.material is ShaderMaterial:
 		var sm := post_rect.material as ShaderMaterial
 		sm.set_shader_parameter("shroud_amount", 1.0 if GameState.shroud_active else 0.0)
 		sm.set_shader_parameter("glitch_amount", 0.12 if (GameState.brownout_active and GameState.current_zone == "street") else 0.0)

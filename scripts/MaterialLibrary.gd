@@ -25,6 +25,8 @@ static func _build_normal_from_albedo(path: String, strength: float = 2.4) -> Te
 	var copy := img.duplicate() as Image
 	if copy.is_compressed():
 		copy.decompress()
+	if copy.get_width() > 256 or copy.get_height() > 256:
+		copy.resize(256, 256, Image.INTERPOLATE_BILINEAR)
 	copy.bump_map_to_normal_map(strength)
 	copy.generate_mipmaps()
 	return ImageTexture.create_from_image(copy)

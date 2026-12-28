@@ -25,14 +25,14 @@ func _ready() -> void:
 	visible = false
 
 	root_ctrl = Control.new()
-	root_ctrl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root_ctrl)
+	root_ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	# Dark graphic-novel ink gutter backdrop
 	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.color = Color(0.02, 0.025, 0.035, 0.92)
 	root_ctrl.add_child(bg)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var shader := load("res://shaders/comic_triptych.gdshader")
 	var panel_specs := [
@@ -61,7 +61,8 @@ func _ready() -> void:
 
 		var sv := SubViewport.new()
 		sv.render_target_update_mode = SubViewport.UPDATE_DISABLED
-		sv.msaa_3d = Viewport.MSAA_2X
+		sv.msaa_3d = Viewport.MSAA_DISABLED
+		sv.use_occlusion_culling = false
 		svc.add_child(sv)
 
 		var cam := Camera3D.new()
