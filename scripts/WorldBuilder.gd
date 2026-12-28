@@ -178,6 +178,7 @@ func _spawn_human_npc(res_path: String, height: float, pos: Vector3, rot_y_deg: 
 	col.position.y = height * 0.5
 	body.add_child(col)
 
+	var npc_entry := {"body": body, "skel": null, "phase": randf() * TAU}
 	if ResourceLoader.exists(res_path):
 		var packed = load(res_path)
 		if packed:
@@ -210,25 +211,9 @@ func _spawn_human_npc(res_path: String, height: float, pos: Vector3, rot_y_deg: 
 							dup.albedo_color = dup.albedo_color * hair_tint
 							mesh_i.set_surface_override_material(s_idx, dup)
 
-			# Lower arms naturally: T-pose rigs (gy.y > -0.35) lower 70 deg; already A-pose rigs (Clara) only relax slightly!
-			var skel: Skeleton3D = inst.find_child("Skeleton3D", true, false) as Skeleton3D
-			var npc_entry := {"body": body, "skel": skel, "phase": randf() * TAU}
-			if skel:
-				for bname in ["LeftArm", "RightArm"]:
-					var idx := skel.find_bone(bname)
-					if idx != -1:
-						var rest_y := skel.get_bone_global_rest(idx).basis.y.y
-						var lower_rad := 1.22 if rest_y > -0.35 else 0.20
-						var cur_q := skel.get_bone_pose_rotation(idx)
-						skel.set_bone_pose_rotation(idx, cur_q * Quaternion(Vector3(1, 0, 0), lower_rad))
-				var head_idx := skel.find_bone("Head")
-				if head_idx != -1:
-					npc_entry["head_idx"] = head_idx
-					npc_entry["head_base"] = skel.get_bone_pose_rotation(head_idx)
-			npcs.append(npc_entry)
+			npc_entry["skel"] = inst.find_child("Skeleton3D", true, false) as Skeleton3D
 
 	if add_spectacles:
-		# Gold wire-rimmed spectacles distinguishing Miles visually!
 		var gold := MaterialLibrary.solid("miles_gold", Color(0.84, 0.70, 0.45), 0.2, 0.92)
 		for sx in [-0.036, 0.036]:
 			var rim := MeshInstance3D.new()
@@ -242,6 +227,35 @@ func _spawn_human_npc(res_path: String, height: float, pos: Vector3, rot_y_deg: 
 			body.add_child(rim)
 
 	add_child(body)
+
+	# Apply relaxed arm/forearm poses AFTER entering the scene tree so Godot 4.4-4.8 never resets Skeleton3D to T-pose!
+	if npc_entry.get("skel") != null:
+		var skel: Skeleton3D = npc_entry["skel"]
+		for side in ["Left", "Right"]:
+			var arm_idx := skel.find_bone(side + "Arm")
+			if arm_idx != -1:
+				var rest_y := skel.get_bone_global_rest(arm_idx).basis.y.y
+				var lower_rad := 1.34 if rest_y > -0.35 else 0.34
+				var base_q := skel.get_bone_rest(arm_idx).basis.get_rotation_quaternion()
+				var relaxed_q := base_q * Quaternion(Vector3(1, 0, 0), lower_rad)
+				skel.set_bone_pose_rotation(arm_idx, relaxed_q)
+				npc_entry[side + "Arm_idx"] = arm_idx
+				npc_entry[side + "Arm_q"] = relaxed_q
+			var fore_idx := skel.find_bone(side + "ForeArm")
+			if fore_idx != -1:
+				var fbase := skel.get_bone_rest(fore_idx).basis.get_rotation_quaternion()
+				var bend := 0.22 if side == "Left" else -0.22
+				var fore_q := fbase * Quaternion(Vector3(0, 0, 1), bend)
+				skel.set_bone_pose_rotation(fore_idx, fore_q)
+				npc_entry[side + "Fore_idx"] = fore_idx
+				npc_entry[side + "Fore_q"] = fore_q
+		var head_idx := skel.find_bone("Head")
+		if head_idx != -1:
+			npc_entry["head_idx"] = head_idx
+			npc_entry["head_base"] = skel.get_bone_rest(head_idx).basis.get_rotation_quaternion()
+		skel.force_update_all_bone_transforms()
+		npcs.append(npc_entry)
+
 	return body
 
 func _build_skyline_and_zephyr() -> void:
@@ -383,9 +397,10 @@ func _build_jonas_apartment() -> void:
 	apt_lamp.position = Vector3(4.65, 1.55, -2.6)
 	add_child(apt_lamp)
 
+	var inv_sign := MaterialLibrary.solid("inv_sign", Color(0, 0, 0, 0))
 	MaterialLibrary.create_diegetic_sign(self, Vector3(5.82, 1.78, -3.2), Vector3(0, -90, 0), Vector2(0.74, 0.52), Color(0.18, 0.21, 0.24), Color(0.65, 0.72, 0.78),
 		"2057 TEAM HYBRID", "JONAS VANCE\nLead Systems Architect\nConcordance Echo Layer\n[ARCHIVED SERVICE]", Color(0.92, 0.95, 0.98))
-	_add_box(Vector3(0.12, 0.54, 0.76), Vector3(5.80, 1.78, -3.2), steel, false, {
+	_add_box(Vector3(0.12, 0.54, 0.76), Vector3(5.80, 1.78, -3.2), inv_sign, false, {
 		"id": "comm_plaque", "label": "2057 Steel Commendation Plaque", "sublabel": "[E] Examine", "type": "artifact", "artifact_id": "comm_plaque"
 	})
 
@@ -396,7 +411,7 @@ func _build_jonas_apartment() -> void:
 	# 1:1 Razor-Sharp Wall Echo Terminal
 	MaterialLibrary.create_diegetic_sign(self, Vector3(-5.80, 1.55, -1.5), Vector3(0, 90, 0), Vector2(1.22, 0.80), Color(0.06, 0.11, 0.16), Color(0.45, 0.72, 0.88),
 		"CONCORDANCE NODE // UNIT 3A", "SYNC BASELINE: 88.9%  (TOLERANCE 85%–92%)\nRESIDENT: VANCE, JONAS\nPENDING: 1 CIVIC WELLNESS BULLETIN\n[E] ACCESS DOMESTIC LOGS", Color(0.94, 0.72, 0.43))
-	_add_box(Vector3(0.12, 0.84, 1.26), Vector3(-5.78, 1.55, -1.5), dark_metal, false, {
+	_add_box(Vector3(0.12, 0.84, 1.26), Vector3(-5.78, 1.55, -1.5), inv_sign, false, {
 		"id": "wall_terminal", "label": "Domestic Echo Terminal", "sublabel": "[E] Read Logs", "type": "artifact", "artifact_id": "wall_terminal"
 	})
 
@@ -432,7 +447,7 @@ func _build_hallway_and_unit2b() -> void:
 	MaterialLibrary.create_diegetic_sign(self, Vector3(5.80, 1.85, 10.25), Vector3(0, -90, 0), Vector2(0.42, 0.22), Color(0.14, 0.17, 0.20), Color(0.90, 0.46, 0.30), "2B", "", Color(1.0, 0.58, 0.40))
 	MaterialLibrary.create_diegetic_sign(self, Vector3(5.80, 1.55, 7.2), Vector3(0, -90, 0), Vector2(0.92, 0.62), Color(0.12, 0.14, 0.16), Color(0.65, 0.52, 0.36),
 		"FACILITIES NOTICE #09-B", "UNIT 2B SEALED PENDING AUDIT\nMAINTENANCE OVERRIDE: 1147\nREPORT ALL ANOMALIES TO ECHO", Color(0.94, 0.72, 0.43))
-	_add_box(Vector3(0.10, 0.65, 0.96), Vector3(5.78, 1.55, 7.2), dark_metal, false, {
+	_add_box(Vector3(0.10, 0.65, 0.96), Vector3(5.78, 1.55, 7.2), MaterialLibrary.solid("inv_sign", Color(0, 0, 0, 0)), false, {
 		"id": "maint_board", "label": "Hallway Notice Board", "sublabel": "[E] Read Facilities Slip", "type": "artifact", "artifact_id": "maint_slip"
 	})
 
@@ -472,34 +487,60 @@ func _build_continuous_fourth_street() -> void:
 	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.14, 0.16, 0.20), 0.36, 0.82)
 	var steel := MaterialLibrary.solid("steel", Color(0.56, 0.61, 0.66), 0.28, 0.85)
 
-	# Continuous Rain-Slicked Asphalt & Wet Basalt Sidewalks (extending far into fog to z = 160!)
-	_add_box(Vector3(12, 0.2, 150), Vector3(0, -0.12, 88), asphalt, true)
-	_add_box(Vector3(5, 0.26, 150), Vector3(-8.5, -0.08, 88), sidewalk, true)
-	_add_box(Vector3(5, 0.26, 150), Vector3(8.5, -0.08, 88), sidewalk, true)
+	# Continuous Rain-Slicked Asphalt & Wet Basalt Sidewalks along 4th Street (z: 13..145)
+	_add_box(Vector3(12, 0.2, 134), Vector3(0, -0.12, 80), asphalt, true)
+	_add_box(Vector3(5, 0.26, 68), Vector3(-8.5, -0.08, 47), sidewalk, true)
+	_add_box(Vector3(5, 0.26, 68), Vector3(8.5, -0.08, 47), sidewalk, true)
+	_add_box(Vector3(5, 0.26, 44), Vector3(-8.5, -0.08, 125), sidewalk, true)
+	_add_box(Vector3(5, 0.26, 44), Vector3(8.5, -0.08, 125), sidewalk, true)
+
+	# OPEN WORLD EXPANSION: Mercer Avenue Cross-Street (x: -58..+58, z: 82..106) — NO hard curfew wall!
+	_add_box(Vector3(116, 0.2, 16), Vector3(0, -0.12, 94), asphalt, true)
+	_add_box(Vector3(116, 0.26, 5), Vector3(0, -0.08, 83.5), sidewalk, true)
+	_add_box(Vector3(116, 0.26, 5), Vector3(0, -0.08, 104.5), sidewalk, true)
+
+	# Sector 04 Rain Plaza (East of 4th & Mercer, x: 14..48, z: 106..134)
+	_add_box(Vector3(38, 0.26, 30), Vector3(31, -0.08, 120), sidewalk, true)
+	# Glowing Concordance Civic Obelisk in Rain Plaza
+	_add_box(Vector3(2.2, 0.45, 2.2), Vector3(26, 0.22, 118), dark_metal, true)
+	_add_box(Vector3(0.95, 5.4, 0.95), Vector3(26, 3.1, 118), steel, true, {
+		"id": "civic_obelisk", "label": "Sector 04 Harmonic Obelisk", "sublabel": "[E] Inspect Broadcast Pillar", "type": "flavor",
+		"flavor": "A low sub-audible hum vibrates through your soles. The plaque reads: 'EQUILIBRIUM IS KINDNESS — CONCORDANCE INFRASTRUCTURE 2059.'"
+	})
+	_add_box(Vector3(1.02, 0.25, 1.02), Vector3(26, 5.2, 118), MaterialLibrary.solid("ob_cyan", Color(0.55, 0.88, 1.0), 0.1, 0.0, Color(0.45, 0.84, 1.0), 3.4), false)
+	var plaza_l := OmniLight3D.new()
+	plaza_l.light_color = Color(0.58, 0.84, 1.0)
+	plaza_l.light_energy = 7.5
+	plaza_l.omni_range = 18.0
+	plaza_l.position = Vector3(26, 4.8, 118)
+	add_child(plaza_l)
+	_place_prop("res://assets/models/props/modular_street_seating/modular_street_seating_1k.gltf", 0.56, Vector3(22.0, 0.0, 115.0), 45.0, Vector3(0.7, 0.6, 2.0))
+	_place_prop("res://assets/models/props/modular_street_seating/modular_street_seating_1k.gltf", 0.56, Vector3(30.0, 0.0, 115.0), -45.0, Vector3(0.7, 0.6, 2.0))
+
+	# Concordance Wellness Clinic Facade (West of 4th & Mercer, x: -38..-16, z: 74..82)
+	_add_box(Vector3(22, 14, 10), Vector3(-28, 7.0, 76), facade, true)
+	MaterialLibrary.create_diegetic_sign(self, Vector3(-26, 3.8, 81.1), Vector3(0, 0, 0), Vector2(6.4, 0.92), Color(0.08, 0.14, 0.18), Color(0.55, 0.85, 0.96),
+		"CONCORDANCE WELLNESS CLINIC // WING 04", "VOLUNTARY BASELINE RECALIBRATION · COOPERATIVE RE-TRAINING INTAKE", Color(0.82, 0.95, 1.0))
+	_add_box(Vector3(2.4, 2.8, 0.25), Vector3(-26, 1.4, 81.05), MaterialLibrary.solid("inv_sign", Color(0, 0, 0, 0)), false, {
+		"id": "wellness_clinic", "label": "Wellness Clinic Wing 04", "sublabel": "[E] Read Intake Notice", "type": "flavor",
+		"flavor": "Frost coats the glass doors. Inside, a silent waiting room glows sterile white. Citizens whose Sync drifts below 85% are scheduled here before sunrise."
+	})
 
 	# Solid East Maintenance Alley floor & brick back wall (x: 11..18, z: 14..21) so player never falls off!
 	_add_box(Vector3(8, 0.26, 8), Vector3(14.5, -0.08, 17.5), sidewalk, true)
 	_add_box(Vector3(0.4, 12, 8), Vector3(18.0, 6.0, 17.5), facade, true)
 	_add_box(Vector3(8, 12, 0.4), Vector3(14.5, 6.0, 13.8), facade, true)
 
-	# Sector 04 Curfew Barricade at z = 92 (diegetic boundary with foggy avenue continuing beyond!)
-	var warn_amber := MaterialLibrary.solid("curfew_amber", Color(1.0, 0.62, 0.18), 0.2, 0.1, Color(1.0, 0.58, 0.14), 3.6)
-	_add_box(Vector3(22, 1.15, 0.55), Vector3(0, 0.58, 92.0), dark_metal, true)
-	_add_box(Vector3(22, 6.0, 0.4), Vector3(0, 3.0, 92.4), MaterialLibrary.solid("inv_bar", Color(0,0,0,0)), true)
-	for bx in [-8.0, -4.0, 0.0, 4.0, 8.0]:
-		_add_box(Vector3(0.28, 1.35, 0.28), Vector3(bx, 0.68, 91.7), warn_amber, false)
-	MaterialLibrary.create_diegetic_sign(self, Vector3(0, 2.05, 91.65), Vector3(0, 180, 0), Vector2(4.6, 0.85), Color(0.14, 0.08, 0.05), Color(1.0, 0.58, 0.18),
-		"SECTOR 04 TRANSIT CHECKPOINT // CURFEW", "ALL PEDESTRIAN MOVEMENT BEYOND 4TH STREET SUSPENDED UNTIL 05:00", Color(1.0, 0.72, 0.34))
-
 	# Building 04 Front Facade (with doorway to Hallway at z=14)
 	_add_box(Vector3(5.5, 14, 0.5), Vector3(-8.75, 7, 14), facade, true)
 	_add_box(Vector3(5.5, 14, 0.5), Vector3(8.75, 7, 14), facade, true)
 	_add_box(Vector3(12, 10.4, 0.5), Vector3(0, 8.8, 14), facade, false)
 
-	# Continuous Brutalist Avenue Facades (leaving East Maintenance Alley z:15..20 & Bainbridge Books z:38..50 open!)
+	# Continuous Brutalist Avenue Facades (leaving East Alley z:15..20, Bainbridge Books z:38..50, and Mercer Ave z:81..107 open!)
 	_add_box(Vector3(1.2, 18, 24), Vector3(-11.4, 9, 26), facade, true)
-	_add_box(Vector3(1.2, 18, 90), Vector3(-11.4, 9, 95), facade, true)
-	_add_box(Vector3(1.2, 18, 120), Vector3(11.4, 9, 80), facade, true)
+	_add_box(Vector3(1.2, 18, 31), Vector3(-11.4, 9, 65.5), facade, true)
+	_add_box(Vector3(1.2, 18, 34), Vector3(-11.4, 9, 124), facade, true)
+	_add_box(Vector3(1.2, 18, 61), Vector3(11.4, 9, 50.5), facade, true)
 
 	# Overhead Skyway & Gliding Concordance Transit Pod
 	_add_box(Vector3(26, 0.65, 3.0), Vector3(0, 7.6, 30), dark_metal, false)
@@ -520,9 +561,14 @@ func _build_continuous_fourth_street() -> void:
 	transit_pod.add_child(pod_win)
 	add_child(transit_pod)
 
-	# Sodium-Vapor Streetlamps (Real Forward+ SpotLights + Fresnel Volumetric Cones!)
+	# Sodium-Vapor Streetlamps along 4th Street & Mercer Ave (Real Forward+ SpotLights + Fresnel Volumetric Cones!)
 	var cone_shader := load("res://shaders/fresnel_cone.gdshader")
-	for lp in [Vector2(-6.8, 20), Vector2(6.8, 20), Vector2(-6.8, 32), Vector2(6.8, 32), Vector2(-6.8, 46), Vector2(6.8, 46), Vector2(-6.8, 62), Vector2(6.8, 62), Vector2(-6.8, 80), Vector2(6.8, 80)]:
+	for lp in [
+		Vector2(-6.8, 20), Vector2(6.8, 20), Vector2(-6.8, 32), Vector2(6.8, 32),
+		Vector2(-6.8, 46), Vector2(6.8, 46), Vector2(-6.8, 62), Vector2(6.8, 62),
+		Vector2(-6.8, 80), Vector2(6.8, 80), Vector2(-6.8, 112), Vector2(6.8, 112),
+		Vector2(-24.0, 84), Vector2(-40.0, 84), Vector2(24.0, 84), Vector2(40.0, 84)
+	]:
 		_add_box(Vector3(0.14, 5.4, 0.14), Vector3(lp.x, 2.7, lp.y), dark_metal, true)
 		var arm_x: float = lp.x + (0.75 if lp.x < 0 else -0.75)
 		_add_box(Vector3(1.5, 0.1, 0.12), Vector3(arm_x, 5.35, lp.y), dark_metal, false)
@@ -567,10 +613,11 @@ func _build_continuous_fourth_street() -> void:
 	add_child(noodle_light)
 
 	# Shuttered Line 04 Subway Gate + Crisp 1:1 Readable Schedule Board!
+	var inv_sign := MaterialLibrary.solid("inv_sign", Color(0, 0, 0, 0))
 	_add_box(Vector3(0.9, 3.0, 4.2), Vector3(10.6, 1.5, 44), dark_metal, true)
 	MaterialLibrary.create_diegetic_sign(self, Vector3(10.08, 1.55, 44), Vector3(0, -90, 0), Vector2(1.6, 1.12), Color(0.05, 0.08, 0.11), Color(0.94, 0.72, 0.43),
 		"LINE 04 SUBWAY // SHUTTERED", "SUSPENDED BY DIRECTORATE ORDER #44-B\n00:00 ZEPHYR SKYWAY PODS .... ACTIVE\n00:15 OLD DISTRICT TUNNEL ... SEALED\n[E] INSPECT TRANSIT BULLETIN", Color(0.94, 0.72, 0.43))
-	_add_box(Vector3(0.14, 1.16, 1.66), Vector3(10.05, 1.55, 44), dark_metal, false, {
+	_add_box(Vector3(0.14, 1.16, 1.66), Vector3(10.05, 1.55, 44), inv_sign, false, {
 		"id": "subway_schedule", "label": "Line 04 Transit Schedule Board", "sublabel": "[E] Read Bulletin", "type": "artifact", "artifact_id": "subway_schedule"
 	})
 
@@ -578,7 +625,7 @@ func _build_continuous_fourth_street() -> void:
 	_add_box(Vector3(1.3, 2.6, 1.1), Vector3(9.2, 1.3, 23), steel, true)
 	MaterialLibrary.create_diegetic_sign(self, Vector3(8.50, 1.48, 23), Vector3(0, -90, 0), Vector2(0.88, 1.65), Color(0.10, 0.16, 0.22), Color(0.65, 0.85, 0.96),
 		"CIVIC KIOSK // CRM-114", "HARMONY IS CLARITY\nTOLERANCE: 85.0% — 92.0%\n[E] LOG CIVIC MICRO-TASK", Color(0.84, 0.95, 1.0))
-	_add_box(Vector3(0.12, 1.7, 0.92), Vector3(8.48, 1.48, 23), dark_metal, false, {
+	_add_box(Vector3(0.12, 1.7, 0.92), Vector3(8.48, 1.48, 23), inv_sign, false, {
 		"id": "sync_kiosk", "label": "Civic Kiosk // CRM-114", "sublabel": "[E] Use Terminal", "type": "kiosk"
 	})
 
@@ -710,13 +757,13 @@ func _spawn_harmonizer() -> void:
 
 func _spawn_gpu_rain() -> void:
 	rain_particles = GPUParticles3D.new()
-	rain_particles.amount = 2400
+	rain_particles.amount = 3200
 	rain_particles.lifetime = 1.15
-	rain_particles.position = Vector3(0, 11.0, 32.0)
-	rain_particles.visibility_aabb = AABB(Vector3(-25, -14, -45), Vector3(50, 20, 110))
+	rain_particles.position = Vector3(0, 11.5, 76.0)
+	rain_particles.visibility_aabb = AABB(Vector3(-60, -14, -62), Vector3(120, 20, 140))
 	var proc := ParticleProcessMaterial.new()
 	proc.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	proc.emission_box_extents = Vector3(18.0, 1.5, 36.0)
+	proc.emission_box_extents = Vector3(10.5, 1.5, 60.0)
 	proc.direction = Vector3(0.05, -1.0, 0.0)
 	proc.spread = 2.0
 	proc.initial_velocity_min = 14.0
@@ -750,15 +797,26 @@ func _process(delta: float) -> void:
 		if tc["dir"] < 0.0 and tc["x"] < -48.0: tc["x"] = 48.0
 		(tc["node"] as Node3D).position.x = tc["x"]
 
-	# Subtle skeletal idle head motion on rigged human NPCs
+	# Organic skeletal idle motion (head sway + subtle arm breathing so arms always stay naturally relaxed!)
 	for npc in npcs:
 		var skel: Skeleton3D = npc.get("skel")
-		if skel and npc.has("head_idx"):
-			var ph: float = npc.get("phase", 0.0)
+		if skel == null:
+			continue
+		var ph: float = npc.get("phase", 0.0)
+		var breath := sin(_elapsed * 1.15 + ph) * 0.03
+		if npc.has("head_idx"):
 			var base_q: Quaternion = npc.get("head_base", Quaternion.IDENTITY)
 			var yaw_q := Quaternion(Vector3(0, 1, 0), sin(_elapsed * 0.65 + ph) * 0.14)
 			var pitch_q := Quaternion(Vector3(1, 0, 0), sin(_elapsed * 0.42 + ph * 1.7) * 0.05)
 			skel.set_bone_pose_rotation(npc["head_idx"], base_q * yaw_q * pitch_q)
+		if npc.has("LeftArm_idx"):
+			skel.set_bone_pose_rotation(npc["LeftArm_idx"], (npc["LeftArm_q"] as Quaternion) * Quaternion(Vector3(1, 0, 0), breath))
+		if npc.has("RightArm_idx"):
+			skel.set_bone_pose_rotation(npc["RightArm_idx"], (npc["RightArm_q"] as Quaternion) * Quaternion(Vector3(1, 0, 0), breath))
+		if npc.has("LeftFore_idx"):
+			skel.set_bone_pose_rotation(npc["LeftFore_idx"], npc["LeftFore_q"])
+		if npc.has("RightFore_idx"):
+			skel.set_bone_pose_rotation(npc["RightFore_idx"], npc["RightFore_q"])
 
 	# City Brownout Cycle (every 34s, dips for 8s)
 	if not GameState.modal_open and not GameState.triptych_active:

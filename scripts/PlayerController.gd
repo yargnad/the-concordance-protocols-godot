@@ -97,18 +97,24 @@ func _style_and_relax_avatar(root: Node3D, outfit_tint: Color) -> void:
 					mi.set_surface_override_material(s, dup)
 	var skel: Skeleton3D = root.find_child("Skeleton3D", true, false) as Skeleton3D
 	if skel:
-		for bname in ["LeftArm", "RightArm", "LeftUpLeg", "RightUpLeg", "Spine2"]:
+		for bname in ["LeftArm", "RightArm", "LeftForeArm", "RightForeArm", "LeftUpLeg", "RightUpLeg", "Spine2"]:
 			var idx := skel.find_bone(bname)
 			if idx != -1:
 				avatar_bones[bname] = idx
-				avatar_base_q[bname] = skel.get_bone_pose_rotation(idx)
-		# Lower arms from T-pose into natural relaxed standing pose
-		if avatar_bones.has("LeftArm"):
-			var q := Quaternion(Vector3(1, 0, 0), 1.25)
-			skel.set_bone_pose_rotation(avatar_bones["LeftArm"], avatar_base_q["LeftArm"] * q)
-		if avatar_bones.has("RightArm"):
-			var q := Quaternion(Vector3(1, 0, 0), 1.25)
-			skel.set_bone_pose_rotation(avatar_bones["RightArm"], avatar_base_q["RightArm"] * q)
+				avatar_base_q[bname] = skel.get_bone_rest(idx).basis.get_rotation_quaternion()
+		# Lower arms from T-pose into natural relaxed standing pose using exact bone rest
+		for side in ["Left", "Right"]:
+			var aname: String = side + "Arm"
+			if avatar_bones.has(aname):
+				var rq := avatar_base_q[aname] * Quaternion(Vector3(1, 0, 0), 1.34)
+				avatar_base_q[aname + "_relaxed"] = rq
+				skel.set_bone_pose_rotation(avatar_bones[aname], rq)
+			var fname: String = side + "ForeArm"
+			if avatar_bones.has(fname):
+				var bend := 0.20 if side == "Left" else -0.20
+				var fq := avatar_base_q[fname] * Quaternion(Vector3(0, 0, 1), bend)
+				skel.set_bone_pose_rotation(avatar_bones[fname], fq)
+		skel.force_update_all_bone_transforms()
 		avatar_bones["_skel"] = skel
 
 func _apply_camera_settings() -> void:
@@ -210,6 +216,10 @@ func _animate_avatar_stride(moving: bool) -> void:
 		skel.set_bone_pose_rotation(avatar_bones["LeftUpLeg"], avatar_base_q["LeftUpLeg"] * Quaternion(Vector3(1, 0, 0), swing))
 	if avatar_bones.has("RightUpLeg"):
 		skel.set_bone_pose_rotation(avatar_bones["RightUpLeg"], avatar_base_q["RightUpLeg"] * Quaternion(Vector3(1, 0, 0), -swing))
+	if avatar_bones.has("LeftArm") and avatar_base_q.has("LeftArm_relaxed"):
+		skel.set_bone_pose_rotation(avatar_bones["LeftArm"], avatar_base_q["LeftArm_relaxed"] * Quaternion(Vector3(0, 0, 1), -swing * 0.45))
+	if avatar_bones.has("RightArm") and avatar_base_q.has("RightArm_relaxed"):
+		skel.set_bone_pose_rotation(avatar_bones["RightArm"], avatar_base_q["RightArm_relaxed"] * Quaternion(Vector3(0, 0, 1), -swing * 0.45))
 
 func _update_focus() -> void:
 	var next_data: Dictionary = {}
@@ -221,9 +231,41 @@ func _update_focus() -> void:
 		focused_data = next_data
 		interactable_focused.emit(focused_data)
 
+var _wander_cooldown: float = 0.0
+
 func _update_zone() -> void:
+	if _wander_cooldown > 0.0:
+		_wander_cooldown -= get_physics_process_delta_time()
+
 	var x := global_position.x
 	var z := global_position.z
+
+	# Soft organic Echo / HAU wandering nudge instead of artificial barricades!
+	if (z > 106.0 or absf(x) > 36.0) and _wander_cooldown <= 0.0:
+		_wander_cooldown = 18.0
+		if GameState.flags.get("has_ego_tunnel", false):
+			GameState.callout_requested.emit(
+				"// HAU · QUIET SUGGESTION",
+				"STAY NEAR 4TH STREET",
+				"Nothing out past Mercer but wet concrete and relay towers, Jonas. What we need is back at Bainbridge Books and Unit 3A.",
+				Color(0.94, 0.72, 0.43)
+			)
+		else:
+			GameState.callout_requested.emit(
+				"ECHO // ROUTE ADVISORY",
+				"OUTSIDE DOMESTIC RADIUS",
+				"Recommended evening route remains within 4th Street and Building 04. Extended wandering beyond Mercer Ave may register as baseline drift.",
+				Color(0.58, 0.80, 0.94)
+			)
+
+	# Gentle fog-edge clamp at the far outer limits of the open grid so you can never fall off
+	if z > 138.0:
+		global_position.z = 137.5
+		velocity.z = minf(velocity.z, 0.0)
+	if absf(x) > 53.0 and z >= 80.0 and z <= 108.0:
+		global_position.x = clampf(x, -52.5, 52.5)
+		velocity.x = 0.0
+
 	var z_id := "street"
 	var z_lbl := "OLD DISTRICT · 4TH STREET"
 	if z < 4.0 and absf(x) < 6.5:
@@ -244,9 +286,15 @@ func _update_zone() -> void:
 	elif x < -11.0 and z >= 38.0 and z <= 50.0:
 		z_id = "bookshop"
 		z_lbl = "BAINBRIDGE BOOKS · SANCTUARY"
-	elif z > 52.0 or z < -10.0:
+	elif x > 12.0 and z >= 104.0:
 		z_id = "street"
-		z_lbl = "OLD DISTRICT · OUTER CORRIDOR"
+		z_lbl = "SECTOR 04 · RAIN PLAZA"
+	elif z >= 81.0 and z <= 107.0 and absf(x) > 12.0:
+		z_id = "street"
+		z_lbl = "MERCER AVENUE · SECTOR 04"
+	elif z > 78.0:
+		z_id = "street"
+		z_lbl = "4TH & MERCER INTERSECTION"
 
 	if z_id != GameState.current_zone or z_lbl != GameState.current_zone_label:
 		GameState.current_zone = z_id

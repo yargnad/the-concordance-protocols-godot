@@ -15,16 +15,18 @@ float hash21(vec2 p) {
 vec2 rain_layer(vec2 uv, float t, vec2 grid) {
 	vec2 st = uv * grid;
 	float col = floor(st.x);
-	float speed = 0.24 + hash21(vec2(col, 13.7)) * 0.30;
-	st.y += t * speed + hash21(vec2(col, 5.1)) * 6.0;
+	float speed = 0.28 + hash21(vec2(col, 13.7)) * 0.34;
+	// Godot BoxMesh UV.y = 0 at top, 1 at bottom -> subtract t*speed so drops fall DOWNWARD!
+	st.y -= t * speed + hash21(vec2(col, 5.1)) * 6.0;
 	vec2 id = floor(st);
 	vec2 gv = fract(st) - 0.5;
 	float n = hash21(id);
-	if (n < 0.42) return vec2(0.0);
+	if (n < 0.40) return vec2(0.0);
 	float x_off = (n - 0.5) * 0.55 + sin(st.y * 1.5 + n * 6.283) * 0.08;
-	vec2 d = gv - vec2(x_off, -0.22);
-	float drop = smoothstep(0.065, 0.012, length(vec2(d.x * 2.2, d.y * 1.1)));
-	float trail = smoothstep(0.024, 0.004, abs(d.x)) * smoothstep(-0.22, 0.45, gv.y) * smoothstep(0.5, 0.12, gv.y) * 0.35;
+	// Bead at bottom (gv.y = +0.26), thin wet streak trailing ABOVE it (gv.y < +0.26)
+	vec2 d = gv - vec2(x_off, 0.26);
+	float drop = smoothstep(0.062, 0.012, length(vec2(d.x * 2.2, d.y * 1.1)));
+	float trail = smoothstep(0.022, 0.004, abs(d.x)) * smoothstep(0.26, -0.45, gv.y) * smoothstep(-0.5, -0.15, gv.y) * 0.34;
 	float mask = clamp(drop + trail, 0.0, 1.0);
 	return vec2(d.x, d.y) * mask;
 }

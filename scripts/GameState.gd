@@ -5,10 +5,10 @@ signal flag_changed(flag_name: String, value: Variant)
 signal artifact_collected(artifact_id: String, count: int)
 signal settings_changed()
 signal callout_requested(eyebrow: String, title: String, body: String, accent: Color)
-signal triptych_requested(triptych_id: String, focus_target: Vector3, title: String, subtitle: String, narration: String)
+signal triptych_requested(triptych_id: String, focus_target: Vector3, title: String, subtitle: String, narration: String, style_mode: String)
 
-func request_triptych(triptych_id: String, focus_target: Vector3, title: String, subtitle: String, narration: String) -> void:
-	triptych_requested.emit(triptych_id, focus_target, title, subtitle, narration)
+func request_triptych(triptych_id: String, focus_target: Vector3, title: String, subtitle: String, narration: String, style_mode: String = "temporal") -> void:
+	triptych_requested.emit(triptych_id, focus_target, title, subtitle, narration, style_mode)
 
 var sync_score: float = 88.9
 var current_zone: String = "apartment"
