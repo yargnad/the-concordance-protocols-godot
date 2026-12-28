@@ -192,6 +192,9 @@ func _physics_process(delta: float) -> void:
 		head_pivot.position.y = 1.62 + (sin(bob_clock) * 0.032 if moving else 0.0)
 	else:
 		head_pivot.position.y = 1.62
+	if global_position.y < -2.5:
+		global_position = Vector3(0.0, 0.25, 42.0)
+		velocity = Vector3.ZERO
 	_animate_avatar_stride(moving)
 
 	# Raycast interactable detection

@@ -62,6 +62,8 @@ static func solid(key: String, color: Color, roughness := 0.65, metallic := 0.1,
 	mat.albedo_color = color
 	mat.roughness = roughness
 	mat.metallic = metallic
+	if color.a < 0.99:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	if emission_energy > 0.0:
 		mat.emission_enabled = true
 		mat.emission = emission

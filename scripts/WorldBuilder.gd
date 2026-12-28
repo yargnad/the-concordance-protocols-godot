@@ -50,23 +50,23 @@ func _setup_forward_plus_environment() -> void:
 	env.sky = sky
 	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.35
+	env.ambient_light_energy = 0.72
 
 	# Roger Deakins ACES Filmic Tonemap + Forward+ GI / SSR / SSAO / SSIL / Volumetric Fog!
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.12
+	env.tonemap_exposure = 1.45
 	env.sdfgi_enabled = true
 	env.sdfgi_use_occlusion = true
-	env.sdfgi_energy = 0.85
+	env.sdfgi_energy = 1.05
 	env.ssr_enabled = true
 	env.ssr_max_steps = 48
 	env.ssao_enabled = true
-	env.ssao_intensity = 1.65
+	env.ssao_intensity = 0.95
 	env.ssil_enabled = true
 	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = 0.018
-	env.volumetric_fog_albedo = Color(0.14, 0.21, 0.28)
-	env.volumetric_fog_emission = Color(0.02, 0.035, 0.05)
+	env.volumetric_fog_density = 0.012
+	env.volumetric_fog_albedo = Color(0.18, 0.26, 0.34)
+	env.volumetric_fog_emission = Color(0.03, 0.05, 0.07)
 	env.glow_enabled = true
 	env.glow_intensity = 0.55
 	env.glow_bloom = 0.18
@@ -77,8 +77,8 @@ func _setup_forward_plus_environment() -> void:
 
 	# Cool moonlight directional light with soft shadows
 	var moon := DirectionalLight3D.new()
-	moon.light_color = Color(0.58, 0.74, 0.90)
-	moon.light_energy = 0.65
+	moon.light_color = Color(0.66, 0.80, 0.96)
+	moon.light_energy = 1.20
 	moon.shadow_enabled = true
 	moon.rotation_degrees = Vector3(-52.0, 28.0, 0.0)
 	add_child(moon)
@@ -210,15 +210,17 @@ func _spawn_human_npc(res_path: String, height: float, pos: Vector3, rot_y_deg: 
 							dup.albedo_color = dup.albedo_color * hair_tint
 							mesh_i.set_surface_override_material(s_idx, dup)
 
-			# Lower arms from T-pose into natural relaxed standing posture
+			# Lower arms naturally: T-pose rigs (gy.y > -0.35) lower 70 deg; already A-pose rigs (Clara) only relax slightly!
 			var skel: Skeleton3D = inst.find_child("Skeleton3D", true, false) as Skeleton3D
 			var npc_entry := {"body": body, "skel": skel, "phase": randf() * TAU}
 			if skel:
 				for bname in ["LeftArm", "RightArm"]:
 					var idx := skel.find_bone(bname)
 					if idx != -1:
+						var rest_y := skel.get_bone_global_rest(idx).basis.y.y
+						var lower_rad := 1.22 if rest_y > -0.35 else 0.20
 						var cur_q := skel.get_bone_pose_rotation(idx)
-						skel.set_bone_pose_rotation(idx, cur_q * Quaternion(Vector3(1, 0, 0), 1.22))
+						skel.set_bone_pose_rotation(idx, cur_q * Quaternion(Vector3(1, 0, 0), lower_rad))
 				var head_idx := skel.find_bone("Head")
 				if head_idx != -1:
 					npc_entry["head_idx"] = head_idx
@@ -316,12 +318,12 @@ func _build_skyline_and_zephyr() -> void:
 		sky_traffic.append(ts)
 
 func _build_jonas_apartment() -> void:
-	var dark_conc := MaterialLibrary.pbr("apt_conc", "res://assets/textures/apt_concrete_dark.jpg", Vector3(3, 2, 1), 0.78, 0.06, Color(0.62, 0.67, 0.72))
-	var apt_floor := MaterialLibrary.pbr("apt_wood", "res://assets/textures/oakfloor.jpg", Vector3(4, 4, 1), 0.42, 0.08, Color(0.38, 0.32, 0.28), 2.0, 0.25)
-	var walnut := MaterialLibrary.pbr("walnut", "res://assets/textures/walnut.jpg", Vector3(2, 2, 1), 0.46, 0.08, Color(0.72, 0.62, 0.54))
-	var steel := MaterialLibrary.solid("steel", Color(0.48, 0.53, 0.58), 0.28, 0.85)
-	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.09, 0.11, 0.14), 0.36, 0.82)
-	var leather := MaterialLibrary.solid("leather", Color(0.11, 0.10, 0.095), 0.42, 0.08)
+	var dark_conc := MaterialLibrary.pbr("apt_conc", "res://assets/textures/apt_concrete_dark.jpg", Vector3(3, 2, 1), 0.78, 0.06, Color(0.84, 0.88, 0.92))
+	var apt_floor := MaterialLibrary.pbr("apt_wood", "res://assets/textures/oakfloor.jpg", Vector3(4, 4, 1), 0.42, 0.08, Color(0.62, 0.54, 0.46), 2.0, 0.25)
+	var walnut := MaterialLibrary.pbr("walnut", "res://assets/textures/walnut.jpg", Vector3(2, 2, 1), 0.46, 0.08, Color(0.88, 0.78, 0.68))
+	var steel := MaterialLibrary.solid("steel", Color(0.56, 0.61, 0.66), 0.28, 0.85)
+	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.14, 0.16, 0.20), 0.36, 0.82)
+	var leather := MaterialLibrary.solid("leather", Color(0.18, 0.16, 0.15), 0.42, 0.08)
 
 	# Floor, ceiling, structural beams & walls
 	_add_box(Vector3(12, 0.2, 10), Vector3(0, -0.1, -1), apt_floor, true)
@@ -349,6 +351,14 @@ func _build_jonas_apartment() -> void:
 	for i in range(5):
 		_add_box(Vector3(7.5, 0.025, 0.08), Vector3(0, 2.98 - i * 0.075, -5.82), dark_metal, false)
 
+	# Soft cool rain-sky fill bouncing in from the north panoramic window
+	var win_fill := OmniLight3D.new()
+	win_fill.light_color = Color(0.56, 0.74, 0.92)
+	win_fill.light_energy = 3.6
+	win_fill.omni_range = 12.0
+	win_fill.position = Vector3(-1.2, 2.3, -3.2)
+	add_child(win_fill)
+
 	# Dark Minimalist Mid-Century Leather Sofa
 	_add_box(Vector3(2.4, 0.36, 0.92), Vector3(-0.3, 0.18, -0.55), leather, true)
 	_add_box(Vector3(2.4, 0.52, 0.22), Vector3(-0.3, 0.58, -0.18), leather, true)
@@ -366,11 +376,11 @@ func _build_jonas_apartment() -> void:
 	# Architect's Walnut Desk + Interactive Lamp + 1:1 Diegetic 2057 Commendation Plaque + Recessed Conduit Seam
 	_add_box(Vector3(1.1, 0.82, 4.2), Vector3(5.25, 0.41, -2.1), walnut, true)
 	apt_lamp = OmniLight3D.new()
-	apt_lamp.light_color = Color(1.0, 0.74, 0.45)
-	apt_lamp.light_energy = 4.2
-	apt_lamp.omni_range = 10.5
+	apt_lamp.light_color = Color(1.0, 0.78, 0.50)
+	apt_lamp.light_energy = 7.8
+	apt_lamp.omni_range = 14.5
 	apt_lamp.shadow_enabled = true
-	apt_lamp.position = Vector3(4.85, 1.42, -2.8)
+	apt_lamp.position = Vector3(4.65, 1.55, -2.6)
 	add_child(apt_lamp)
 
 	MaterialLibrary.create_diegetic_sign(self, Vector3(5.82, 1.78, -3.2), Vector3(0, -90, 0), Vector2(0.74, 0.52), Color(0.18, 0.21, 0.24), Color(0.65, 0.72, 0.78),
@@ -396,10 +406,10 @@ func _build_jonas_apartment() -> void:
 	})
 
 func _build_hallway_and_unit2b() -> void:
-	var dark_conc := MaterialLibrary.pbr("apt_conc", "res://assets/textures/apt_concrete_dark.jpg", Vector3(3, 2, 1), 0.78, 0.06, Color(0.62, 0.67, 0.72))
-	var walnut := MaterialLibrary.pbr("walnut", "res://assets/textures/walnut.jpg", Vector3(2, 2, 1), 0.46, 0.08, Color(0.72, 0.62, 0.54))
-	var steel := MaterialLibrary.solid("steel", Color(0.48, 0.53, 0.58), 0.28, 0.85)
-	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.09, 0.11, 0.14), 0.36, 0.82)
+	var dark_conc := MaterialLibrary.pbr("apt_conc", "res://assets/textures/apt_concrete_dark.jpg", Vector3(3, 2, 1), 0.78, 0.06, Color(0.84, 0.88, 0.92))
+	var walnut := MaterialLibrary.pbr("walnut", "res://assets/textures/walnut.jpg", Vector3(2, 2, 1), 0.46, 0.08, Color(0.88, 0.78, 0.68))
+	var steel := MaterialLibrary.solid("steel", Color(0.56, 0.61, 0.66), 0.28, 0.85)
+	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.14, 0.16, 0.20), 0.36, 0.82)
 
 	# Building 04 Hallway (z: 4..14)
 	_add_box(Vector3(12, 0.2, 10), Vector3(0, -0.1, 9), dark_conc, true)
@@ -411,9 +421,9 @@ func _build_hallway_and_unit2b() -> void:
 	_add_box(Vector3(0.3, 1.1, 1.8), Vector3(6, 3.05, 11.5), dark_conc, false)
 
 	hall_light = OmniLight3D.new()
-	hall_light.light_color = Color(0.68, 0.82, 0.92)
-	hall_light.light_energy = 3.2
-	hall_light.omni_range = 11.0
+	hall_light.light_color = Color(0.74, 0.86, 0.96)
+	hall_light.light_energy = 5.8
+	hall_light.omni_range = 14.0
 	hall_light.position = Vector3(0, 3.2, 9.0)
 	add_child(hall_light)
 
@@ -440,9 +450,9 @@ func _build_hallway_and_unit2b() -> void:
 	_add_box(Vector3(7, 3.6, 0.3), Vector3(9.5, 1.8, 8.0), dark_conc, true)
 	_add_box(Vector3(7, 3.6, 0.3), Vector3(9.5, 1.8, 14.5), dark_conc, true)
 	var u2b_light := OmniLight3D.new()
-	u2b_light.light_color = Color(0.95, 0.72, 0.45)
-	u2b_light.light_energy = 3.2
-	u2b_light.omni_range = 9.0
+	u2b_light.light_color = Color(0.95, 0.76, 0.50)
+	u2b_light.light_energy = 5.6
+	u2b_light.omni_range = 11.0
 	u2b_light.position = Vector3(9.8, 2.6, 11.2)
 	add_child(u2b_light)
 
@@ -455,17 +465,31 @@ func _build_hallway_and_unit2b() -> void:
 	})
 
 func _build_continuous_fourth_street() -> void:
-	# SEAMLESS HALF-LIFE 2-STYLE CONTINUOUS AVENUE (extends from z = -10 to z = 96 — NO walled garden!)
-	var asphalt := MaterialLibrary.pbr("asphalt", "res://assets/textures/asphalt.jpg", Vector3(4, 24, 1), 0.14, 0.18, Color(0.55, 0.60, 0.66), 2.5, 0.92)
-	var sidewalk := MaterialLibrary.pbr("sidewalk", "res://assets/textures/sidewalk_wet.jpg", Vector3(2, 28, 1), 0.22, 0.12, Color(0.58, 0.64, 0.70), 2.4, 0.65)
-	var facade := MaterialLibrary.pbr("facade", "res://assets/textures/facade.jpg", Vector3(6, 3, 1), 0.58, 0.18, Color(0.58, 0.62, 0.66))
-	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.09, 0.11, 0.14), 0.36, 0.82)
-	var steel := MaterialLibrary.solid("steel", Color(0.48, 0.53, 0.58), 0.28, 0.85)
+	# SEAMLESS HALF-LIFE 2-STYLE CONTINUOUS AVENUE (extends visually to z = 160, curfew checkpoint at z = 92!)
+	var asphalt := MaterialLibrary.pbr("asphalt", "res://assets/textures/asphalt.jpg", Vector3(4, 34, 1), 0.14, 0.18, Color(0.76, 0.80, 0.86), 2.5, 0.92)
+	var sidewalk := MaterialLibrary.pbr("sidewalk", "res://assets/textures/sidewalk_wet.jpg", Vector3(2, 36, 1), 0.22, 0.12, Color(0.80, 0.84, 0.88), 2.4, 0.65)
+	var facade := MaterialLibrary.pbr("facade", "res://assets/textures/facade.jpg", Vector3(6, 3, 1), 0.58, 0.18, Color(0.76, 0.80, 0.84))
+	var dark_metal := MaterialLibrary.solid("dark_metal", Color(0.14, 0.16, 0.20), 0.36, 0.82)
+	var steel := MaterialLibrary.solid("steel", Color(0.56, 0.61, 0.66), 0.28, 0.85)
 
-	# Continuous Rain-Slicked Asphalt & Wet Basalt Sidewalks (true Forward+ SSR reflects lamps, signs & Harmonizer!)
-	_add_box(Vector3(12, 0.2, 86), Vector3(0, -0.12, 56), asphalt, true)
-	_add_box(Vector3(5, 0.26, 86), Vector3(-8.5, -0.08, 56), sidewalk, true)
-	_add_box(Vector3(5, 0.26, 86), Vector3(8.5, -0.08, 56), sidewalk, true)
+	# Continuous Rain-Slicked Asphalt & Wet Basalt Sidewalks (extending far into fog to z = 160!)
+	_add_box(Vector3(12, 0.2, 150), Vector3(0, -0.12, 88), asphalt, true)
+	_add_box(Vector3(5, 0.26, 150), Vector3(-8.5, -0.08, 88), sidewalk, true)
+	_add_box(Vector3(5, 0.26, 150), Vector3(8.5, -0.08, 88), sidewalk, true)
+
+	# Solid East Maintenance Alley floor & brick back wall (x: 11..18, z: 14..21) so player never falls off!
+	_add_box(Vector3(8, 0.26, 8), Vector3(14.5, -0.08, 17.5), sidewalk, true)
+	_add_box(Vector3(0.4, 12, 8), Vector3(18.0, 6.0, 17.5), facade, true)
+	_add_box(Vector3(8, 12, 0.4), Vector3(14.5, 6.0, 13.8), facade, true)
+
+	# Sector 04 Curfew Barricade at z = 92 (diegetic boundary with foggy avenue continuing beyond!)
+	var warn_amber := MaterialLibrary.solid("curfew_amber", Color(1.0, 0.62, 0.18), 0.2, 0.1, Color(1.0, 0.58, 0.14), 3.6)
+	_add_box(Vector3(22, 1.15, 0.55), Vector3(0, 0.58, 92.0), dark_metal, true)
+	_add_box(Vector3(22, 6.0, 0.4), Vector3(0, 3.0, 92.4), MaterialLibrary.solid("inv_bar", Color(0,0,0,0)), true)
+	for bx in [-8.0, -4.0, 0.0, 4.0, 8.0]:
+		_add_box(Vector3(0.28, 1.35, 0.28), Vector3(bx, 0.68, 91.7), warn_amber, false)
+	MaterialLibrary.create_diegetic_sign(self, Vector3(0, 2.05, 91.65), Vector3(0, 180, 0), Vector2(4.6, 0.85), Color(0.14, 0.08, 0.05), Color(1.0, 0.58, 0.18),
+		"SECTOR 04 TRANSIT CHECKPOINT // CURFEW", "ALL PEDESTRIAN MOVEMENT BEYOND 4TH STREET SUSPENDED UNTIL 05:00", Color(1.0, 0.72, 0.34))
 
 	# Building 04 Front Facade (with doorway to Hallway at z=14)
 	_add_box(Vector3(5.5, 14, 0.5), Vector3(-8.75, 7, 14), facade, true)
@@ -474,8 +498,8 @@ func _build_continuous_fourth_street() -> void:
 
 	# Continuous Brutalist Avenue Facades (leaving East Maintenance Alley z:15..20 & Bainbridge Books z:38..50 open!)
 	_add_box(Vector3(1.2, 18, 24), Vector3(-11.4, 9, 26), facade, true)
-	_add_box(Vector3(1.2, 18, 46), Vector3(-11.4, 9, 73), facade, true)
-	_add_box(Vector3(1.2, 18, 76), Vector3(11.4, 9, 58), facade, true)
+	_add_box(Vector3(1.2, 18, 90), Vector3(-11.4, 9, 95), facade, true)
+	_add_box(Vector3(1.2, 18, 120), Vector3(11.4, 9, 80), facade, true)
 
 	# Overhead Skyway & Gliding Concordance Transit Pod
 	_add_box(Vector3(26, 0.65, 3.0), Vector3(0, 7.6, 30), dark_metal, false)
@@ -498,16 +522,16 @@ func _build_continuous_fourth_street() -> void:
 
 	# Sodium-Vapor Streetlamps (Real Forward+ SpotLights + Fresnel Volumetric Cones!)
 	var cone_shader := load("res://shaders/fresnel_cone.gdshader")
-	for lp in [Vector2(-6.8, 20), Vector2(6.8, 20), Vector2(-6.8, 32), Vector2(6.8, 32), Vector2(-6.8, 46), Vector2(6.8, 46), Vector2(-6.8, 62), Vector2(6.8, 62)]:
+	for lp in [Vector2(-6.8, 20), Vector2(6.8, 20), Vector2(-6.8, 32), Vector2(6.8, 32), Vector2(-6.8, 46), Vector2(6.8, 46), Vector2(-6.8, 62), Vector2(6.8, 62), Vector2(-6.8, 80), Vector2(6.8, 80)]:
 		_add_box(Vector3(0.14, 5.4, 0.14), Vector3(lp.x, 2.7, lp.y), dark_metal, true)
 		var arm_x: float = lp.x + (0.75 if lp.x < 0 else -0.75)
 		_add_box(Vector3(1.5, 0.1, 0.12), Vector3(arm_x, 5.35, lp.y), dark_metal, false)
 		var bulb_x: float = arm_x + (0.5 if lp.x < 0 else -0.5)
 		var sl := SpotLight3D.new()
-		sl.light_color = Color(1.0, 0.68, 0.36)
-		sl.light_energy = 11.0
-		sl.spot_range = 16.0
-		sl.spot_angle = 48.0
+		sl.light_color = Color(1.0, 0.72, 0.42)
+		sl.light_energy = 18.0
+		sl.spot_range = 24.0
+		sl.spot_angle = 58.0
 		sl.position = Vector3(bulb_x, 5.1, lp.y)
 		sl.rotation_degrees.x = -90.0
 		add_child(sl)
@@ -614,9 +638,9 @@ func _build_bainbridge_books_and_archive() -> void:
 
 	for pl in [Vector3(-14, 2.8, 42), Vector3(-18, 2.7, 46.8)]:
 		var l := OmniLight3D.new()
-		l.light_color = Color(1.0, 0.72, 0.40)
-		l.light_energy = 5.2
-		l.omni_range = 13.0
+		l.light_color = Color(1.0, 0.76, 0.46)
+		l.light_energy = 8.8
+		l.omni_range = 16.0
 		l.position = pl
 		add_child(l)
 
@@ -743,7 +767,7 @@ func _process(delta: float) -> void:
 		GameState.brownout_active = should_dip
 		var dim := (0.28 + randf() * 0.12) if should_dip else 1.0
 		for sl in street_spotlights:
-			sl.light_energy = 11.0 * dim
+			sl.light_energy = 18.0 * dim
 		if noodle_light:
 			var nf := sin(_elapsed * 7.3) * sin(_elapsed * 23.1)
 			var flick := 0.35 if nf > 0.86 else 1.0
